@@ -19,7 +19,7 @@ class ProfileDetailScreen extends StatelessWidget {
       {
         'icon': Icons.school,
         'title': 'Program Studi',
-        'subtitle': 'Sistem Informasi / Pengembangan Aplikasi Bergerak',
+        'subtitle': 'Sistem dan Teknologi Informasi',
       },
       {
         'icon': Icons.email,

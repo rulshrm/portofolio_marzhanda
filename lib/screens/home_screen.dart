@@ -24,7 +24,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final List<Map<String, String>> _experiences = [
     {
-      'title': 'S1 Sistem Informasi / Teknik Informatika',
+      'title': 'S1 Sistem dan Teknologi Informasi',
       'subtitle': 'Mahasiswa Aktif — NIM 1482300089',
       'year': '2023 - Sekarang',
     },
@@ -34,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
       'year': '2026',
     },
     {
-      'title': 'Anggota Himpunan Mahasiswa',
+      'title': 'Anggota Himpunan Mahasiswa HIMASISTA',
       'subtitle': 'Divisi Riset dan Teknologi Informasi',
       'year': '2024 - 2025',
     },
@@ -106,125 +106,188 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // --- KARTU PROFIL UTAMA ---
-            Card(
-              elevation: 2,
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        // Hero + Image Local
-                        Hero(
-                          tag: 'profile-hero',
+// --- KARTU PROFIL UTAMA ---
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20),
+                gradient: LinearGradient(
+                  colors: [
+                    Theme.of(context).colorScheme.primaryContainer,
+                    Theme.of(context).colorScheme.surfaceContainerLow,
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.05),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      // Hero + Image Local dengan Bingkai
+                      Hero(
+                        tag: 'profile-hero',
+                        child: Container(
+                          padding: const EdgeInsets.all(3),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: Theme.of(context).colorScheme.primary,
+                              width: 2,
+                            ),
+                          ),
                           child: ClipOval(
                             child: Image.asset(
                               'assets/images/profile.jpg',
-                              width: 75,
-                              height: 75,
+                              width: 72,
+                              height: 72,
                               fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) {
-                                return CircleAvatar(
-                                  radius: 37.5,
-                                  backgroundColor: Theme.of(context)
-                                      .colorScheme
-                                      .primaryContainer,
-                                  child: const Icon(Icons.person, size: 38),
-                                );
-                              },
                             ),
                           ),
                         ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                'MARZHANDA EKA DYANITA',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'MARZHANDA EKA DYANITA',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
                               ),
-                              const SizedBox(height: 4),
-                              Row(
+                            ),
+                            const SizedBox(height: 4),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .primary
+                                    .withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Icon(
                                     Icons.badge,
-                                    size: 16,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .primary,
+                                    size: 14,
+                                    color:
+                                        Theme.of(context).colorScheme.primary,
                                   ),
-                                  const SizedBox(width: 6),
-                                  const Text(
+                                  const SizedBox(width: 4),
+                                  Text(
                                     'NIM: 1482300089',
-                                    style: TextStyle(fontSize: 13),
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      color:
+                                          Theme.of(context).colorScheme.primary,
+                                    ),
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 4),
-                              const Text(
-                                'Mobile & UI/UX Enthusiast',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.grey,
-                                ),
+                            ),
+                            const SizedBox(height: 6),
+                            const Text(
+                              'Mobile & UI/UX Enthusiast',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.grey,
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
 
-                    // Baris Button Widget (ElevatedButton, OutlinedButton, IconButton)
-                    Row(
-                      children: [
-                        Expanded(
-                          child: ElevatedButton.icon(
-                            // Navigation menggunakan Routename ('/about')
-                            onPressed: () {
-                              Navigator.pushNamed(context, AppRoutes.about);
-                            },
-                            icon: const Icon(Icons.person_search, size: 18),
-                            label: const Text('Detail Profil'),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        OutlinedButton.icon(
+                  // Baris Button Widget
+                  Row(
+                    children: [
+                      Expanded(
+                        child: FilledButton.icon(
                           onPressed: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'Kontak: marzhanda.1482300089@student.ac.id',
-                                ),
+                            Navigator.pushNamed(context, AppRoutes.about);
+                          },
+                          icon: const Icon(Icons.person_search, size: 18),
+                          label: const Text('Detail Profil'),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      OutlinedButton.icon(
+                        onPressed: () {
+                          showModalBottomSheet(
+                            context: context,
+                            showDragHandle: true,
+                            builder: (context) => Padding(
+                              padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Text(
+                                    'Hubungi Marzhanda',
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  const ListTile(
+                                    leading: Icon(Icons.email),
+                                    title: Text('Email Akademik'),
+                                    subtitle: Text(
+                                        'marzhanda.1482300089@student.ac.id'),
+                                  ),
+                                  const ListTile(
+                                    leading: Icon(Icons.code),
+                                    title: Text('GitHub'),
+                                    subtitle: Text('github.com/marshaaaaaaanda'),
+                                  ),
+                                  const ListTile(
+                                    leading: Icon(Icons.camera_alt),
+                                    title: Text('Instagram'),
+                                    subtitle: Text('@marshaaaaaaanda'),
+                                  ),
+                                ],
                               ),
-                            );
-                          },
-                          icon: const Icon(Icons.mail_outline, size: 18),
-                          label: const Text('Kontak'),
+                            ),
+                          );
+                        },
+                        icon: const Icon(Icons.mail_outline, size: 18),
+                        label: const Text('Kontak'),
+                      ),
+                      const SizedBox(width: 4),
+                      IconButton(
+                        onPressed: () {
+                          setState(() {
+                            _isLiked = !_isLiked;
+                            _likeCount += _isLiked ? 1 : -1;
+                          });
+                        },
+                        icon: Icon(
+                          _isLiked ? Icons.favorite : Icons.favorite_border,
+                          color: _isLiked ? Colors.red : null,
                         ),
-                        const SizedBox(width: 4),
-                        IconButton(
-                          onPressed: () {
-                            setState(() {
-                              _isLiked = !_isLiked;
-                              _likeCount += _isLiked ? 1 : -1;
-                            });
-                          },
-                          icon: Icon(
-                            _isLiked ? Icons.favorite : Icons.favorite_border,
-                            color: _isLiked ? Colors.red : null,
-                          ),
-                        ),
-                        Text('$_likeCount'),
-                      ],
-                    ),
-                  ],
-                ),
+                      ),
+                      Text('$_likeCount'),
+                    ],
+                  ),
+                ],
               ),
             ),
 

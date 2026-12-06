@@ -27,16 +27,16 @@ class _MyAppState extends State<MyApp> {
       debugShowCheckedModeBanner: false,
       title: 'Portofolio Marzhanda',
       themeMode: _isDarkMode ? ThemeMode.dark : ThemeMode.light,
-      theme: ThemeData(
+theme: ThemeData(
         useMaterial3: true,
         fontFamily: 'Poppins',
-        colorSchemeSeed: Colors.indigo,
+        colorSchemeSeed: const Color(0xFFD81B60),
         brightness: Brightness.light,
       ),
       darkTheme: ThemeData(
         useMaterial3: true,
         fontFamily: 'Poppins',
-        colorSchemeSeed: Colors.indigo,
+        colorSchemeSeed: const Color(0xFFD81B60),
         brightness: Brightness.dark,
       ),
       initialRoute: AppRoutes.home,
